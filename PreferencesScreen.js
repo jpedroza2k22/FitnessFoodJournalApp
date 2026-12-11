@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, StyleSheet, Alert, TouchableOpacity, Image, ScrollView } from 'react-native';
+import { View, Text, TextInput, StyleSheet, Alert, Linking, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useData } from './DataContext';
 import Constants from 'expo-constants';
@@ -53,6 +53,15 @@ const PreferencesScreen = ({ navigation }) => {
     navigation.goBack();
   };
 
+  const handleManageData = async () => {
+    try {
+      await Linking.openURL('https://www.fitnessforthekingdom.com/client/');
+    } catch (error) {
+      console.error('Error opening Manage Data:', error);
+      Alert.alert('Unable to Open', 'Could not open the Manage Data website.');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
@@ -104,7 +113,7 @@ const PreferencesScreen = ({ navigation }) => {
         <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
           <Text style={styles.saveButtonText}>Save Goals</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.manageDataButton} onPress={() => navigation.navigate('ManageData')}>
+        <TouchableOpacity style={styles.manageDataButton} onPress={handleManageData}>
           <Text style={styles.manageDataButtonText}>Manage Data</Text>
         </TouchableOpacity>
         <Text style={styles.build_text}>A Techmageddon Product</Text>

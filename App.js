@@ -8,7 +8,6 @@ import { PermissionsAndroid, Platform } from 'react-native';
 import { DataProvider } from './DataContext';
 import HomeScreen from './HomeScreen';
 import PreferencesScreen from './PreferencesScreen';
-import ManageDataScreen from './ManageDataScreen';
 import SummaryScreen from './SummaryScreen';
 
 const Tab = createBottomTabNavigator();
@@ -21,11 +20,6 @@ const PreferencesStackScreen = () => {
         name="PreferencesMain"
         component={PreferencesScreen}
         options={{ title: 'Preferences' }}
-      />
-      <PreferencesStack.Screen
-        name="ManageData"
-        component={ManageDataScreen}
-        options={{ title: 'Manage Data' }}
       />
     </PreferencesStack.Navigator>
   );

@@ -53,3 +53,4 @@ Native lifecycle changes require a rebuild, not just a JavaScript reload.
 - Add foods by entering name, calories, and protein.
 - View totals and compare to your goals.
 - Go to Preferences to set your calorie and protein goals.
+- Select Manage Data in Preferences to open the client website.
