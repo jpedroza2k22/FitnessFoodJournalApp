@@ -31,7 +31,6 @@
       "versionCode": 1,
       "package": "com.techmageddon.fitnessfoodjournal",
       "permissions": [
-        "com.google.android.gms.permission.AD_ID",
         "android.permission.CAMERA"
       ]
     },
@@ -42,13 +41,6 @@
       "@react-native-community/datetimepicker",
       "expo-sharing",
       "expo-camera",
-      [
-        "react-native-google-mobile-ads",
-        {
-          "androidAppId": "ca-app-pub-8832858815990912~8284774576",
-          "iosAppId": "ca-app-pub-8832858815990912~1230475747"
-        }
-      ],
       "expo-font",
       "expo-status-bar",
       "./withIosSceneLifecycle"
