@@ -1,16 +1,13 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, Modal, Keyboard, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, Modal, Keyboard, Alert, ActivityIndicator, Image } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
-import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useData } from './DataContext';
 
 const USDA_API_KEY = process.env.EXPO_PUBLIC_USDA_API_KEY;
 const USDA_SEARCH_ENDPOINT = 'https://api.nal.usda.gov/fdc/v1/foods/search';
-const AD_BANNER_HEIGHT = 70;
 const isValidUsdaKey = (value) => {
 const normalized = String(value || '').trim();
 
@@ -110,9 +107,6 @@ const toMacroFieldString = (value) => (Number.isFinite(value) ? sanitizeMacroInp
 
 const HomeScreen = ({ navigation }) => {
   const { goals, currentDate, setCurrentDate, foods, addFood, removeFood, allFoods, caloriesBurned, setCaloriesBurned } = useData();
-  const tabBarHeight = useBottomTabBarHeight();
-  const insets = useSafeAreaInsets();
-  const adBottomOffset = Math.max(0, tabBarHeight - insets.bottom - 12);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const [showPicker, setShowPicker] = useState(false);
   const [showCameraModal, setShowCameraModal] = useState(false);
@@ -352,11 +346,6 @@ const HomeScreen = ({ navigation }) => {
   const proteinCaloriePercentage = totalCalories > 0 ? ((totalProtein * 4 / totalCalories) * 100).toFixed(2) : '0.00';
   const burnedCalories = caloriesBurned || 0;
   const remainingCalories = Math.max(0, goals.calorieGoal - totalCalories);
-  const bannerUnitId =
-    Platform.OS === 'ios'
-      ? 'ca-app-pub-8832858815990912/8404761323'
-      : 'ca-app-pub-8832858815990912/6800302514';
-
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <KeyboardAvoidingView
@@ -434,12 +423,15 @@ const HomeScreen = ({ navigation }) => {
         )}
         <ScrollView
           style={styles.scrollView}
-          contentContainerStyle={[
-            styles.scrollContent,
-            { paddingBottom: AD_BANNER_HEIGHT + adBottomOffset },
-          ]}
+          contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
+          <Image
+            source={require('./assets/fftk_logo_horiz.png')}
+            style={styles.logo}
+            resizeMode="contain"
+            accessibilityLabel="Fitness for the Kingdom"
+          />
           <View style={styles.header}>
             <TouchableOpacity onPress={openUpcCamera} style={styles.cameraButton}>
               <Ionicons name="camera-outline" size={22} color="#333" />
@@ -574,16 +566,6 @@ const HomeScreen = ({ navigation }) => {
           ))}
 
         </ScrollView>
-          <View style={[styles.adBanner, { bottom: adBottomOffset }]}> 
-          <BannerAd
-            unitId={bannerUnitId}
-            //unitId={TestIds.BANNER} //For testing purposes
-            size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-            requestOptions={{
-              requestNonPersonalizedAdsOnly: true,
-            }}
-          />
-        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -593,12 +575,13 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#333' },
   container: { flex: 1, backgroundColor: '#eee', minHeight: '100%', paddingTop: 10 },
   scrollView: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20, paddingTop: 20 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 20 },
+  logo: { width: 160, maxWidth: '100%', height: 83, alignSelf: 'center' },
   header: { 
     flexDirection: 'row', 
     alignItems: 'center',
     marginBottom: 20,
-    marginTop: 10,
+    marginTop: 4,
     justifyContent: 'center'
   },
   cameraButton: {
@@ -776,17 +759,6 @@ const styles = StyleSheet.create({
 
   addButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
   totals: { marginTop: 20 },
-  adBanner: {
-    height: AD_BANNER_HEIGHT,
-    width: '100%',
-    backgroundColor: '#ffffff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderTopWidth: 1,
-    borderColor: '#bbb',
-    position: 'absolute',
-  },
 });
 
 export default HomeScreen;

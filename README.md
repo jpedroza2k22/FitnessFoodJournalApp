@@ -47,13 +47,6 @@ an iPhone simulator. Simulator builds do not require Apple account signing.
 Start Metro with `npx expo start --dev-client` for development builds.
 Native lifecycle changes require a rebuild, not just a JavaScript reload.
 
-### Android Ads dependency
-
-Keep `react-native-google-mobile-ads` pinned to `16.3.3`. Later releases in the
-16.x range pull Google Mobile Ads SDK 25.4.0, whose Kotlin 2.3 metadata is
-incompatible with this project's Kotlin 2.1 compiler. Update the pin only after
-validating the Android toolchain and Ads SDK together.
-
 ## Usage
 
 - On the home screen, select a date to view or add foods for that day.
