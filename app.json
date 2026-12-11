@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "MacroTracker",
-    "slug": "MacroTracker",
-    "version": "1.0.4",
+    "name": "Fitness for the Kingdom Food Journal",
+    "slug": "Fitness Food Journal",
+    "version": "0.1.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -14,11 +14,11 @@
     "ios": {
       "icon": "./assets/icon.png",
       "supportsTablet": true,
-      "bundleIdentifier": "com.techmageddon.simplemacrotracker",
+      "bundleIdentifier": "com.techmageddon.fitnessfoodjournal",
       "buildNumber": "2",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "MacroTracker uses the camera to scan UPC barcodes and auto-fill nutrition data."
+        "NSCameraUsageDescription": "Fitness for the Kingdom Food Journal uses the camera to scan UPC barcodes and auto-fill nutrition data."
       }
     },
     "android": {
@@ -29,7 +29,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "versionCode": 1,
-      "package": "com.techmageddon.MacroTrackerLite",
+      "package": "com.techmageddon.fitnessfoodjournal",
       "permissions": [
         "com.google.android.gms.permission.AD_ID",
         "android.permission.CAMERA"

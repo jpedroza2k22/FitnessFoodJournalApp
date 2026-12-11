@@ -1,7 +1,7 @@
 module.exports = {
   project: {
     android: {
-      packageName: 'com.techmageddon.MacroTrackerLite',
+      packageName: 'com.techmageddon.fitnessfoodjournal',
     },
   },
 };

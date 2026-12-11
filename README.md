@@ -1,4 +1,4 @@
-# MacroTracker
+# FFTK Food Journal
 
 A React Native app for tracking food macros by day, including calories and protein.
 
@@ -42,7 +42,7 @@ leaves window creation and React Native startup to the scene delegate. It also
 preserves Expo lifecycle notifications and deep-link handling.
 
 After generating the native project with `npx expo prebuild --platform ios`,
-open `ios/MacroTracker.xcworkspace` in Xcode and run the MacroTracker scheme on
+open `ios/fitnessfoodtracker.xcworkspace` in Xcode and run the MacroTracker scheme on
 an iPhone simulator. Simulator builds do not require Apple account signing.
 Start Metro with `npx expo start --dev-client` for development builds.
 Native lifecycle changes require a rebuild, not just a JavaScript reload.
