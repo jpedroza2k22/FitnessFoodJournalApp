@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "MacroTracker",
+    "slug": "MacroTracker",
+    "version": "1.0.4",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "icon": "./assets/icon.png",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.techmageddon.simplemacrotracker",
+      "buildNumber": "2",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "MacroTracker uses the camera to scan UPC barcodes and auto-fill nutrition data."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "versionCode": 1,
+      "package": "com.techmageddon.MacroTrackerLite",
+      "permissions": [
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      "expo-sharing",
+      "expo-camera",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-8832858815990912~8284774576",
+          "iosAppId": "ca-app-pub-8832858815990912~1230475747"
+        }
+      ],
+      "expo-font",
+      "expo-status-bar",
+      "./withIosSceneLifecycle"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "bc175707-08ba-4c3a-86ac-9de9ceff1a60"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+# MacroTracker
+
+A React Native app for tracking food macros by day, including calories and protein.
+
+## Features
+
+- Track food name, calories, and protein for each day
+- View daily totals for calories and protein
+- Set personal goals for calories and protein in preferences
+- Persistent storage using AsyncStorage
+
+## Getting Started
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Create your local env file:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Add your USDA key as `EXPO_PUBLIC_USDA_API_KEY` in `.env.local`.
+
+3. Set production env vars for EAS builds (required for release apps):
+   ```bash
+   eas env:create --environment production --name EXPO_PUBLIC_USDA_API_KEY --value YOUR_USDA_API_KEY
+   ```
+
+4. Start the development server:
+   ```bash
+   npx expo start
+   ```
+
+5. Choose your platform (iOS, Android, or Web) to run the app.
+
+### Local iOS builds
+
+The app uses Expo's scene lifecycle support for iOS 27 SDK builds. The
+`withIosSceneLifecycle.js` config plugin registers `ExpoAppSceneDelegate` and
+leaves window creation and React Native startup to the scene delegate. It also
+preserves Expo lifecycle notifications and deep-link handling.
+
+After generating the native project with `npx expo prebuild --platform ios`,
+open `ios/MacroTracker.xcworkspace` in Xcode and run the MacroTracker scheme on
+an iPhone simulator. Simulator builds do not require Apple account signing.
+Start Metro with `npx expo start --dev-client` for development builds.
+Native lifecycle changes require a rebuild, not just a JavaScript reload.
+
+### Android Ads dependency
+
+Keep `react-native-google-mobile-ads` pinned to `16.3.3`. Later releases in the
+16.x range pull Google Mobile Ads SDK 25.4.0, whose Kotlin 2.3 metadata is
+incompatible with this project's Kotlin 2.1 compiler. Update the pin only after
+validating the Android toolchain and Ads SDK together.
+
+## Usage
+
+- On the home screen, select a date to view or add foods for that day.
+- Add foods by entering name, calories, and protein.
+- View totals and compare to your goals.
+- Go to Preferences to set your calorie and protein goals.
