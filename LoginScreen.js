@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   logo: { width: 160, height: 160, alignSelf: 'center', resizeMode: 'contain', marginBottom: 24 },
   title: { fontSize: 24, fontWeight: 'bold', marginBottom: 24 },
   label: { fontSize: 14, fontWeight: '600', marginBottom: 6 },
-  input: { borderWidth: 1, borderColor: '#ccc', padding: 10, marginBottom: 16 },
+  input: { borderWidth: 1, color: '#000', borderColor: '#ccc', padding: 10, marginBottom: 16 },
   error: { color: '#b00020', marginBottom: 16 },
   button: { backgroundColor: '#2196F3', padding: 14, borderRadius: 8, alignItems: 'center' },
   buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },

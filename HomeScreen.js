@@ -1,8 +1,9 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, Modal, Keyboard, Alert, ActivityIndicator, Image } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useData } from './DataContext';
 
@@ -107,6 +108,11 @@ const toMacroFieldString = (value) => (Number.isFinite(value) ? sanitizeMacroInp
 
 const HomeScreen = ({ navigation }) => {
   const { goals, currentDate, setCurrentDate, foods, addFood, removeFood, allFoods, caloriesBurned, setCaloriesBurned } = useData();
+  const tabBarHeight = useBottomTabBarHeight();
+  const [burnedInput, setBurnedInput] = useState(caloriesBurned.toString());
+  useEffect(() => {
+    setBurnedInput(caloriesBurned.toString());
+  }, [caloriesBurned, currentDate]);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const [showPicker, setShowPicker] = useState(false);
   const [showCameraModal, setShowCameraModal] = useState(false);
@@ -290,9 +296,9 @@ const HomeScreen = ({ navigation }) => {
     }
   };
 
-  const handleAddFood = () => {
+  const handleAddFood = async () => {
     if (name && calories) {
-      addFood({
+      const saved = await addFood({
         name,
         calories: parseFloat(calories),
         protein: parseFloat(protein) || 0,
@@ -300,6 +306,7 @@ const HomeScreen = ({ navigation }) => {
         fats: parseFloat(fats) || 0,
         fiber: parseFloat(fiber) || 0,
       });
+      if (!saved) return;
       setName('');
       setCalories('');
       setProtein('');
@@ -307,6 +314,18 @@ const HomeScreen = ({ navigation }) => {
       setFats('');
       setFiber('');
       setShowSuggestions(false);
+    }
+  };
+
+  const handleBurnedBlur = async () => {
+    const value = burnedInput.trim() === '' ? 0 : Number(burnedInput);
+    if (!Number.isFinite(value) || value < 0) {
+      Alert.alert('Invalid Value', 'Enter a non-negative number of calories burned.');
+      setBurnedInput(caloriesBurned.toString());
+      return;
+    }
+    if (value !== caloriesBurned && !await setCaloriesBurned(value)) {
+      setBurnedInput(caloriesBurned.toString());
     }
   };
 
@@ -423,7 +442,7 @@ const HomeScreen = ({ navigation }) => {
         )}
         <ScrollView
           style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 20 }]}
           keyboardShouldPersistTaps="handled"
         >
           <Image
@@ -518,8 +537,9 @@ const HomeScreen = ({ navigation }) => {
               <View style={styles.caloriesBurnedControls}>
                 <TextInput
                   placeholder="0"
-                  value={caloriesBurned.toString()}
-                  onChangeText={(text) => setCaloriesBurned(parseFloat(text) || 0)}
+                  value={burnedInput}
+                  onChangeText={setBurnedInput}
+                  onBlur={handleBurnedBlur}
                   keyboardType="numeric"
                   style={styles.caloriesBurnedInput}
                   maxLength={5}
@@ -575,7 +595,7 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#333' },
   container: { flex: 1, backgroundColor: '#eee', minHeight: '100%', paddingTop: 10 },
   scrollView: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 20 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 8 },
   logo: { width: 160, maxWidth: '100%', height: 83, alignSelf: 'center' },
   header: { 
     flexDirection: 'row', 

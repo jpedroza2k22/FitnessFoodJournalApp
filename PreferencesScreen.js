@@ -42,15 +42,15 @@ const PreferencesScreen = ({ navigation, onSignOut }) => {
     setFiberGoal(goals.fiberGoal?.toString() || '30');
   }, [goals]);
 
-  const handleSave = () => {
-    setGoals({
+  const handleSave = async () => {
+    const saved = await setGoals({
       carbsGoal: parseFloat(carbsGoal),
       fatsGoal: parseFloat(fatsGoal),
       fiberGoal: parseFloat(fiberGoal),
       calorieGoal: parseFloat(calorieGoal),
       proteinGoal: parseFloat(proteinGoal),
     });
-    navigation.goBack();
+    if (saved) navigation.goBack();
   };
 
   const handleManageData = async () => {
