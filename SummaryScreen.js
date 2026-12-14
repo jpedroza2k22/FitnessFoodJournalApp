@@ -49,7 +49,7 @@ const SummaryRow = ({ label, value, unit = '' }) => {
 };
 
 const SummaryScreen = () => {
-  const { getWeeklySummary } = useData();
+  const { getWeeklySummary, refreshJournal } = useData();
   const [weekStartDate, setWeekStartDate] = useState(() => getStartOfWeek(new Date()));
   const [showWeekPicker, setShowWeekPicker] = useState(false);
   const [pickerDate, setPickerDate] = useState(new Date());
@@ -101,9 +101,9 @@ const SummaryScreen = () => {
 
   const onRefresh = useCallback(async () => {
     setIsRefreshing(true);
-    await loadSummary(false);
+    if (await refreshJournal()) await loadSummary(false);
     setIsRefreshing(false);
-  }, [loadSummary]);
+  }, [loadSummary, refreshJournal]);
 
   const handlePreviousWeek = () => {
     setWeekStartDate((previousWeekStart) => addDays(previousWeekStart, -7));

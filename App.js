@@ -29,6 +29,10 @@ const PreferencesStackScreen = ({ onSignOut }) => {
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const signOut = () => {
+    user.session.clear();
+    setUser(null);
+  };
 
   useEffect(() => {
     if (!user || Platform.OS !== 'android' || Platform.Version < 33) {
@@ -51,7 +55,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       {!user ? <LoginScreen onSignIn={setUser} /> : (
-        <DataProvider key={user.id} userId={user.id}>
+        <DataProvider key={user.id} userId={user.id} session={user.session} onSignOut={signOut}>
           <NavigationContainer>
             <Tab.Navigator
               screenOptions={({ route }) => ({
@@ -72,7 +76,7 @@ export default function App() {
               <Tab.Screen name="Home" component={HomeScreen} />
               <Tab.Screen name="Summary" component={SummaryScreen} />
               <Tab.Screen name="Preferences">
-                {() => <PreferencesStackScreen onSignOut={() => setUser(null)} />}
+                {() => <PreferencesStackScreen onSignOut={signOut} />}
               </Tab.Screen>
             </Tab.Navigator>
           </NavigationContainer>

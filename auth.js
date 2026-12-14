@@ -1,3 +1,5 @@
+import { createJournalSession } from './journalApi';
+
 const AUTH_API = 'https://api.techmageddon.com/api';
 
 export async function authenticate(email, password) {
@@ -28,7 +30,8 @@ export async function authenticate(email, password) {
   } catch {
     throw new Error('The sign-in service returned an invalid response.');
   }
-  if (typeof login?.token !== 'string' || !login.token) {
+  if (typeof login?.token !== 'string' || !login.token
+    || typeof login?.refresh_token !== 'string' || !login.refresh_token) {
     throw new Error('The sign-in service returned an invalid response.');
   }
 
@@ -53,5 +56,5 @@ export async function authenticate(email, password) {
   if (!Number.isSafeInteger(user?.id) || user.id <= 0) {
     throw new Error('The sign-in service returned an invalid response.');
   }
-  return { id: user.id };
+  return { id: user.id, session: createJournalSession(login.token, login.refresh_token) };
 }
