@@ -1,0 +1,57 @@
+const AUTH_API = 'https://api.techmageddon.com/api';
+
+export async function authenticate(email, password) {
+  let loginResponse;
+  try {
+    loginResponse = await fetch(`${AUTH_API}/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+  } catch {
+    throw new Error('Unable to connect. Check your internet connection and try again.');
+  }
+
+  if (loginResponse.status === 401) {
+    throw new Error('Incorrect email or password.');
+  }
+  if (loginResponse.status === 429) {
+    throw new Error('Too many login attempts. Please try again later.');
+  }
+  if (!loginResponse.ok) {
+    throw new Error('Unable to sign in right now. Please try again later.');
+  }
+
+  let login;
+  try {
+    login = await loginResponse.json();
+  } catch {
+    throw new Error('The sign-in service returned an invalid response.');
+  }
+  if (typeof login?.token !== 'string' || !login.token) {
+    throw new Error('The sign-in service returned an invalid response.');
+  }
+
+  let userResponse;
+  try {
+    userResponse = await fetch(`${AUTH_API}/me`, {
+      headers: { Accept: 'application/json', Authorization: `Bearer ${login.token}` },
+    });
+  } catch {
+    throw new Error('Unable to connect. Check your internet connection and try again.');
+  }
+  if (!userResponse.ok) {
+    throw new Error('Unable to verify your account. Please try again.');
+  }
+
+  let user;
+  try {
+    user = await userResponse.json();
+  } catch {
+    throw new Error('The sign-in service returned an invalid response.');
+  }
+  if (!Number.isSafeInteger(user?.id) || user.id <= 0) {
+    throw new Error('The sign-in service returned an invalid response.');
+  }
+  return { id: user.id };
+}
