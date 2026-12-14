@@ -83,3 +83,45 @@ test('app hides journal until sign-in and returns to login on sign-out', () => {
   assert.equal(cleared, true);
   assert.equal(App().props.children.type, login);
 });
+
+function setAppKey(t, value) {
+  const previous = process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY;
+  process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY = value;
+  t.after(() => {
+    if (previous === undefined) delete process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY;
+    else process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY = previous;
+  });
+}
+
+test('registration sends names and email with the app key', async (t) => {
+  setAppKey(t, 'app-key');
+  const requests = [];
+  t.mock.method(global, 'fetch', async (url, options) => {
+    requests.push({ url, options });
+    return response(202, { message: 'accepted' });
+  });
+  const { requestRegistration } = loadModule('auth.js');
+
+  await requestRegistration('First', 'Last', 'person@example.com');
+  assert.equal(requests[0].url, 'https://api.techmageddon.com/api/registration/client/request');
+  assert.equal(requests[0].options.method, 'POST');
+  assert.equal(requests[0].options.headers['X-Api-Key'], 'app-key');
+  assert.deepEqual(JSON.parse(requests[0].options.body), { email: 'person@example.com', firstName: 'First', lastName: 'Last' });
+});
+
+test('registration reports missing key and API failures', async (t) => {
+  setAppKey(t, '');
+  const fetchMock = t.mock.method(global, 'fetch', async () => response(429, {}));
+  await assert.rejects(loadModule('auth.js').requestRegistration('A', 'B', 'a@example.com'), /not available/);
+  assert.equal(fetchMock.mock.callCount(), 0);
+
+  process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY = 'app-key';
+  const { requestRegistration } = loadModule('auth.js');
+  await assert.rejects(requestRegistration('A', 'B', 'a@example.com'), /Too many account requests/);
+  fetchMock.mock.mockImplementation(async () => response(422, {}));
+  await assert.rejects(requestRegistration('A', 'B', 'a@example.com'), /valid email/);
+  fetchMock.mock.mockImplementation(async () => response(503, {}));
+  await assert.rejects(requestRegistration('A', 'B', 'a@example.com'), /could not process/);
+  fetchMock.mock.mockImplementation(async () => { throw new TypeError('network'); });
+  await assert.rejects(requestRegistration('A', 'B', 'a@example.com'), /Unable to connect/);
+});
