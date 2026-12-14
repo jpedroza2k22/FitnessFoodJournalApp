@@ -7,7 +7,8 @@ A React Native app for tracking food macros by day, including calories and prote
 - Track food name, calories, and protein for each day
 - View daily totals for calories and protein
 - Set personal goals for calories and protein in preferences
-- Persistent storage using AsyncStorage
+- Account-separated on-device storage using AsyncStorage
+- Sign in on iOS or Android with a Techmageddon account; sessions end when the app restarts
 
 ## Getting Started
 
@@ -49,8 +50,14 @@ Native lifecycle changes require a rebuild, not just a JavaScript reload.
 
 ## Usage
 
+- Sign in with your Techmageddon email and password. Sign out from Preferences.
+- Journal data currently stays on this device and is not synced to the Fitness API.
 - On the home screen, select a date to view or add foods for that day.
 - Add foods by entering name, calories, and protein.
 - View totals and compare to your goals.
 - Go to Preferences to set your calorie and protein goals.
 - Select Manage Data in Preferences to open the client website.
+
+## Testing
+
+Run `node --test ./auth.test.cjs` to check sign-in and account-separated storage.

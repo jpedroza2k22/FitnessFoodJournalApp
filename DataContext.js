@@ -5,7 +5,9 @@ const DataContext = createContext();
 
 export const useData = () => useContext(DataContext);
 
-export const DataProvider = ({ children }) => {
+export const DataProvider = ({ children, userId }) => {
+  const storageKey = (key) => `user_${userId}_${key}`;
+  const dataPrefix = storageKey('data_');
   const [goals, setGoals] = useState({ calorieGoal: 2000, proteinGoal: 150, carbsGoal: 200, fatsGoal: 65, fiberGoal: 30 });
   const [currentDate, setCurrentDate] = useState(() => {
     const today = new Date();
@@ -55,7 +57,7 @@ export const DataProvider = ({ children }) => {
 
   const loadGoals = async () => {
     try {
-      const stored = await AsyncStorage.getItem('goals');
+      const stored = await AsyncStorage.getItem(storageKey('goals'));
       console.log('Loaded goals:', stored);
       if (stored) {
         const parsedGoals = JSON.parse(stored);
@@ -75,7 +77,7 @@ export const DataProvider = ({ children }) => {
   const saveGoals = async (newGoals) => {
     setGoals(newGoals);
     try {
-      await AsyncStorage.setItem('goals', JSON.stringify(newGoals));
+      await AsyncStorage.setItem(storageKey('goals'), JSON.stringify(newGoals));
       console.log('Saved goals:', newGoals);
     } catch (e) {
       console.error('Error saving goals:', e);
@@ -85,11 +87,11 @@ export const DataProvider = ({ children }) => {
   const loadAllFoods = async () => {
     try {
       const [storedAllFoods, allKeys] = await Promise.all([
-        AsyncStorage.getItem('allFoods'),
+        AsyncStorage.getItem(storageKey('allFoods')),
         AsyncStorage.getAllKeys(),
       ]);
 
-      const dataKeys = allKeys.filter((key) => key.startsWith('data_'));
+      const dataKeys = allKeys.filter((key) => key.startsWith(dataPrefix));
       const historicalEntries = dataKeys.length > 0 ? await AsyncStorage.multiGet(dataKeys) : [];
 
       const mergedFoodsByName = new Map();
@@ -134,7 +136,7 @@ export const DataProvider = ({ children }) => {
   const saveAllFoods = async (foods) => {
     const normalizedFoods = foods.map(normalizeFoodForStorage);
     try {
-      await AsyncStorage.setItem('allFoods', JSON.stringify(normalizedFoods));
+      await AsyncStorage.setItem(storageKey('allFoods'), JSON.stringify(normalizedFoods));
     } catch (e) {
       console.error('Error saving foods:', e);
     }
@@ -144,10 +146,10 @@ export const DataProvider = ({ children }) => {
     setCaloriesBurned(burned);
     // Also save to current date's data
     try {
-      const stored = await AsyncStorage.getItem(`data_${currentDate}`);
+      const stored = await AsyncStorage.getItem(storageKey(`data_${currentDate}`));
       const data = stored ? JSON.parse(stored) : { foods: [] };
       data.caloriesBurned = burned;
-      await AsyncStorage.setItem(`data_${currentDate}`, JSON.stringify(data));
+      await AsyncStorage.setItem(storageKey(`data_${currentDate}`), JSON.stringify(data));
     } catch (e) {
       console.error('Error saving calories burned:', e);
     }
@@ -155,7 +157,7 @@ export const DataProvider = ({ children }) => {
 
   const loadFoods = async (date) => {
     try {
-      const stored = await AsyncStorage.getItem(`data_${date}`);
+      const stored = await AsyncStorage.getItem(storageKey(`data_${date}`));
       console.log('Loaded foods for', date, ':', stored);
       if (stored) {
         const data = JSON.parse(stored);
@@ -204,7 +206,7 @@ export const DataProvider = ({ children }) => {
     const normalizedFoods = newFoods.map(normalizeFoodForStorage);
     setFoods(normalizedFoods);
     try {
-      await AsyncStorage.setItem(`data_${date}`, JSON.stringify({ 
+      await AsyncStorage.setItem(storageKey(`data_${date}`), JSON.stringify({
         foods: normalizedFoods,
         caloriesBurned: caloriesBurned
       }));
@@ -257,7 +259,7 @@ export const DataProvider = ({ children }) => {
     });
 
     const normalizedFoods = Array.from(mergedFoodsByName.values());
-    await AsyncStorage.removeItem('allFoods');
+    await AsyncStorage.removeItem(storageKey('allFoods'));
     setAllFoods(normalizedFoods);
     await saveAllFoods(normalizedFoods);
   };
@@ -284,7 +286,7 @@ export const DataProvider = ({ children }) => {
       .filter(Boolean);
 
     const allKeys = await AsyncStorage.getAllKeys();
-    const dataKeys = allKeys.filter((key) => key.startsWith('data_'));
+    const dataKeys = allKeys.filter((key) => key.startsWith(dataPrefix));
     if (dataKeys.length > 0) {
       await AsyncStorage.multiRemove(dataKeys);
     }
@@ -293,7 +295,7 @@ export const DataProvider = ({ children }) => {
 
     for (const record of normalizedRecords) {
       await AsyncStorage.setItem(
-        `data_${record.date}`,
+        storageKey(`data_${record.date}`),
         JSON.stringify({
           foods: record.foods,
           caloriesBurned: record.caloriesBurned,
@@ -362,7 +364,7 @@ export const DataProvider = ({ children }) => {
 
     try {
       const allKeys = await AsyncStorage.getAllKeys();
-      const dataKeys = allKeys.filter((key) => key.startsWith('data_'));
+      const dataKeys = allKeys.filter((key) => key.startsWith(dataPrefix));
 
       if (dataKeys.length === 0) {
         return summary;
@@ -375,7 +377,7 @@ export const DataProvider = ({ children }) => {
           return;
         }
 
-        const date = key.replace('data_', '');
+        const date = key.slice(dataPrefix.length);
         if (date < startKey || date > endKey) {
           return;
         }

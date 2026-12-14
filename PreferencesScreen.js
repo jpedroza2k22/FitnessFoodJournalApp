@@ -26,7 +26,7 @@ const sanitizeMacroInput = (text) => {
   return wholePart;
 };
 
-const PreferencesScreen = ({ navigation }) => {
+const PreferencesScreen = ({ navigation, onSignOut }) => {
   const { goals, setGoals } = useData();
   const [calorieGoal, setCalorieGoal] = useState(goals.calorieGoal.toString());
   const [proteinGoal, setProteinGoal] = useState(goals.proteinGoal.toString());
@@ -116,6 +116,9 @@ const PreferencesScreen = ({ navigation }) => {
         <TouchableOpacity style={styles.manageDataButton} onPress={handleManageData}>
           <Text style={styles.manageDataButtonText}>Manage Data</Text>
         </TouchableOpacity>
+        <TouchableOpacity style={styles.signOutButton} onPress={onSignOut}>
+          <Text style={styles.manageDataButtonText}>Sign Out</Text>
+        </TouchableOpacity>
         <Text style={styles.build_text}>A Techmageddon Product</Text>
         <Image source={require('./assets/techmageddon_logo-black.png')} style={styles.logo} />
         <Text style={styles.versionText}>Version {Constants.expoConfig?.version ?? '—'} ({Constants.expoConfig?.android?.versionCode ?? Constants.expoConfig?.ios?.buildNumber ?? '—'})</Text>
@@ -148,6 +151,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   manageDataButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
+  signOutButton: {
+    marginTop: 10,
+    backgroundColor: '#555',
+    padding: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
   versionText: { marginTop: 24, textAlign: 'center', color: '#aaa', fontSize: 12, marginTop: 0 },
 });
 
