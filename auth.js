@@ -58,3 +58,31 @@ export async function authenticate(email, password) {
   }
   return { id: user.id, session: createJournalSession(login.token, login.refresh_token) };
 }
+
+export async function requestRegistration(firstName, lastName, email) {
+  const appKey = process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY;
+  if (!appKey) {
+    throw new Error('Account registration is not available in this version of the app.');
+  }
+
+  let response;
+  try {
+    response = await fetch(`${AUTH_API}/registration/client/request`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Api-Key': appKey },
+      body: JSON.stringify({ email, firstName, lastName }),
+    });
+  } catch {
+    throw new Error('Unable to connect. Check your internet connection and try again.');
+  }
+
+  if (response.status === 422) {
+    throw new Error('Enter a valid email address and your first and last name.');
+  }
+  if (response.status === 429) {
+    throw new Error('Too many account requests. Please wait 15 minutes before trying again.');
+  }
+  if (!response.ok) {
+    throw new Error('We could not process your account setup. Please try again later.');
+  }
+}

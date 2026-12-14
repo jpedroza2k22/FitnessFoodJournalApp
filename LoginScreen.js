@@ -2,12 +2,14 @@ import React, { useRef, useState } from 'react';
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { authenticate } from './auth';
+import RegisterScreen from './RegisterScreen';
 
 export default function LoginScreen({ onSignIn }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [registering, setRegistering] = useState(false);
   const submitting = useRef(false);
 
   const handleSignIn = async () => {
@@ -31,6 +33,10 @@ export default function LoginScreen({ onSignIn }) {
       setLoading(false);
     }
   };
+
+  if (registering) {
+    return <RegisterScreen onShowSignIn={() => setRegistering(false)} />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -74,6 +80,14 @@ export default function LoginScreen({ onSignIn }) {
           >
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign In</Text>}
           </TouchableOpacity>
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={loading}
+            onPress={() => { setError(''); setRegistering(true); }}
+            style={styles.linkButton}
+          >
+            <Text style={styles.link}>New here? Create an account</Text>
+          </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -90,4 +104,6 @@ const styles = StyleSheet.create({
   error: { color: '#b00020', marginBottom: 16 },
   button: { backgroundColor: '#2196F3', padding: 14, borderRadius: 8, alignItems: 'center' },
   buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
+  linkButton: { marginTop: 20, alignItems: 'center', padding: 8 },
+  link: { color: '#2196F3', fontWeight: '600' },
 });

@@ -9,6 +9,7 @@ A React Native app for tracking food macros by day, including calories and prote
 - Set personal goals for calories and protein in preferences
 - Account-separated journal storage in the Fitness for the Kingdom API
 - Sign in on iOS or Android with a Techmageddon account; sessions end when the app restarts
+- Create a Techmageddon account from the sign-in screen
 
 ## Getting Started
 
@@ -21,11 +22,12 @@ A React Native app for tracking food macros by day, including calories and prote
    ```bash
    cp .env.example .env.local
    ```
-   Add your USDA key as `EXPO_PUBLIC_USDA_API_KEY` in `.env.local`.
+   Add your USDA key as `EXPO_PUBLIC_USDA_API_KEY` in `.env.local`. Add the Techmageddon `fitness_food_journal_app` client key as `EXPO_PUBLIC_TECHMAGEDDON_APP_KEY` to enable account registration. This key is bundled into the app, so it identifies the app rather than acting as a secret.
 
 3. Set production env vars for EAS builds (required for release apps):
    ```bash
    eas env:create --environment production --name EXPO_PUBLIC_USDA_API_KEY --value YOUR_USDA_API_KEY
+   eas env:create --environment production --name EXPO_PUBLIC_TECHMAGEDDON_APP_KEY --value YOUR_APP_KEY --visibility plaintext
    ```
 
 4. Start the development server:
@@ -51,6 +53,7 @@ Native lifecycle changes require a rebuild, not just a JavaScript reload.
 ## Usage
 
 - Sign in with your Techmageddon email and password. Sign out from Preferences.
+- New users can tap **Create an account** on the sign-in screen, enter their name and email, then follow the emailed one-time link to set a password before signing in.
 - Journal data requires an internet connection and is saved to the Fitness for the Kingdom API.
 - Existing account-scoped data on this device is migrated at sign-in. If it conflicts with server data, choose which version to keep; the local data is not deleted.
 - On the home screen, select a date to view or add foods for that day.
