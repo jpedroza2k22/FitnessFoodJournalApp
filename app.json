@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Fitness for the Kingdom Food Journal",
-    "slug": "Fitness Food Journal",
+    "slug": "FitnessFoodJournal",
     "version": "0.1.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -15,7 +15,7 @@
       "icon": "./assets/icon.png",
       "supportsTablet": true,
       "bundleIdentifier": "com.techmageddon.fitnessfoodjournal",
-      "buildNumber": "2",
+      "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Fitness for the Kingdom Food Journal uses the camera to scan UPC barcodes and auto-fill nutrition data."
@@ -31,7 +31,8 @@
       "versionCode": 1,
       "package": "com.techmageddon.fitnessfoodjournal",
       "permissions": [
-        "android.permission.CAMERA"
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -47,8 +48,9 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "bc175707-08ba-4c3a-86ac-9de9ceff1a60"
+        "projectId": "4462b4c1-9a73-488f-bb86-4dbb38dc0bff"
       }
-    }
+    },
+    "owner": "techmageddon"
   }
 }
