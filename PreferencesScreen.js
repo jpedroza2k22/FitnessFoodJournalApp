@@ -62,6 +62,15 @@ const PreferencesScreen = ({ navigation, onSignOut }) => {
     }
   };
 
+  const handleDeleteData = async () => {
+    try {
+      await Linking.openURL('https://www.fitnessforthekingdom.com/data-management/');
+    } catch (error) {
+      console.error('Error opening data deletion request:', error);
+      Alert.alert('Unable to Open', 'Could not open the data deletion request website.');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
@@ -116,6 +125,9 @@ const PreferencesScreen = ({ navigation, onSignOut }) => {
         <TouchableOpacity style={styles.manageDataButton} onPress={handleManageData}>
           <Text style={styles.manageDataButtonText}>Manage Data</Text>
         </TouchableOpacity>
+        <TouchableOpacity style={styles.deleteDataButton} onPress={handleDeleteData} accessibilityRole="button">
+          <Text style={styles.manageDataButtonText}>Request Data Deletion</Text>
+        </TouchableOpacity>
         <TouchableOpacity style={styles.signOutButton} onPress={onSignOut}>
           <Text style={styles.manageDataButtonText}>Sign Out</Text>
         </TouchableOpacity>
@@ -151,6 +163,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   manageDataButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
+  deleteDataButton: {
+    marginTop: 10,
+    backgroundColor: '#b42318',
+    padding: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
   signOutButton: {
     marginTop: 10,
     backgroundColor: '#555',

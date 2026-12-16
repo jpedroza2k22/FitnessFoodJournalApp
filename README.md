@@ -62,6 +62,7 @@ Native lifecycle changes require a rebuild, not just a JavaScript reload.
 - Pull down on Summary to refresh journal data from the server.
 - Go to Preferences to set your calorie and protein goals.
 - Select Manage Data in Preferences to open the client website.
+- Select Request Data Deletion in Preferences to open the website's deletion request form.
 
 ## Testing
 
