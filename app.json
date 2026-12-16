@@ -2,7 +2,7 @@
   "expo": {
     "name": "Fitness for the Kingdom Food Journal",
     "slug": "FitnessFoodJournal",
-    "version": "0.1.1",
+    "version": "1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",

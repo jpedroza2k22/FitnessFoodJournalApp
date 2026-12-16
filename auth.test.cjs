@@ -84,6 +84,35 @@ test('app hides journal until sign-in and returns to login on sign-out', () => {
   assert.equal(App().props.children.type, login);
 });
 
+test('preferences opens the deletion request page and reports failures', async (t) => {
+  const urls = [];
+  const alerts = [];
+  const linking = { openURL: async (url) => { urls.push(url); } };
+  const { default: PreferencesScreen } = loadModule('PreferencesScreen.js', {
+    react: { useState: (value) => [value, () => {}], useEffect: () => {} },
+    'react-native': {
+      View: 'View', Text: 'Text', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity',
+      Image: 'Image', ScrollView: 'ScrollView', StyleSheet: { create: (styles) => styles },
+      Alert: { alert: (...args) => alerts.push(args) }, Linking: linking,
+    },
+    'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
+    './DataContext': { useData: () => ({ goals: { calorieGoal: 2000, proteinGoal: 100 } }) },
+    'expo-constants': { expoConfig: {} },
+    './assets/techmageddon_logo-black.png': 1,
+  });
+  const children = PreferencesScreen({}).props.children.props.children;
+  const manageIndex = children.findIndex((child) => child?.props?.children?.props?.children === 'Manage Data');
+  const deleteButton = children[manageIndex + 1];
+  assert.equal(deleteButton.props.children.props.children, 'Request Data Deletion');
+  await deleteButton.props.onPress();
+  assert.deepEqual(urls, ['https://www.fitnessforthekingdom.com/data-management/']);
+
+  linking.openURL = async () => { throw new Error('unavailable'); };
+  t.mock.method(console, 'error', () => {});
+  await deleteButton.props.onPress();
+  assert.deepEqual(alerts, [['Unable to Open', 'Could not open the data deletion request website.']]);
+});
+
 function setAppKey(t, value) {
   const previous = process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY;
   process.env.EXPO_PUBLIC_TECHMAGEDDON_APP_KEY = value;
